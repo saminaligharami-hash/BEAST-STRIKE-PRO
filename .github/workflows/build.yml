@@ -18,8 +18,13 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Clean preinstalled cmdline-tools
+        run: sudo rm -rf /usr/local/lib/android/sdk/cmdline-tools
+
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-sdk-licenses: true
 
       - name: Initialize Gradle Wrapper & Build APK
         run: |
